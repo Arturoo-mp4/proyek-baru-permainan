@@ -1,0 +1,20 @@
+[gd_scene load_steps=6 format=3 uid="uid://ts1n4rcxqc4e"]
+
+[ext_resource type="Script" uid="uid://c2pcvnim02exb" path="res://scene/sprite_2d.gd" id="1_pig5c"]
+[ext_resource type="Texture2D" uid="uid://c7anl6g8b7iu4" path="res://icon.svg" id="1_we0w8"]
+[ext_resource type="Shader" uid="uid://cclg0xm2vf7jx" path="res://scene/sprite_2d.gdshader" id="2_pig5c"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xcoio"]
+shader = ExtResource("2_pig5c")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xcoio"]
+
+[node name="Sprite2D" type="CharacterBody2D"]
+script = ExtResource("1_pig5c")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_xcoio")
+texture = ExtResource("1_we0w8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_xcoio")

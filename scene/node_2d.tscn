@@ -1,0 +1,14 @@
+[gd_scene load_steps=4 format=3 uid="uid://bv742xtrogd34"]
+
+[ext_resource type="Script" uid="uid://df1tvr44apt1f" path="res://script/ha.gd" id="1_ppd22"]
+[ext_resource type="PackedScene" uid="uid://duekt0b46lbac" path="res://scene/emrge.tscn" id="2_3cebx"]
+[ext_resource type="PackedScene" uid="uid://d3evt23neolf1" path="res://chuy.tscn" id="3_tytcy"]
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_ppd22")
+
+[node name="emrge" parent="." instance=ExtResource("2_3cebx")]
+position = Vector2(102, 83)
+
+[node name="chuy" parent="." instance=ExtResource("3_tytcy")]
+position = Vector2(322, 46)

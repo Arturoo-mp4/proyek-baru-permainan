@@ -1,0 +1,266 @@
+[gd_scene load_steps=36 format=3 uid="uid://gt8yxiegsct1"]
+
+[ext_resource type="Script" uid="uid://c0tsvdom5vxy7" path="res://node_2d.gd" id="1_wtcfe"]
+[ext_resource type="PackedScene" uid="uid://ts1n4rcxqc4e" path="res://scene/sprite_2d.tscn" id="2_0e48y"]
+[ext_resource type="Texture2D" uid="uid://cwkjq6voiydi0" path="res://assets/Super Mountain Dusk Files/Super Mountain Dusk Files/Assets/version A/Layers/far-clouds.png" id="3_0hol4"]
+[ext_resource type="Texture2D" uid="uid://do3escy0cld52" path="res://assets/Super Mountain Dusk Files/Super Mountain Dusk Files/Assets/version A/Layers/far-mountains.png" id="3_epypp"]
+[ext_resource type="Texture2D" uid="uid://d1j82qlrrfaew" path="res://assets/Super Mountain Dusk Files/Super Mountain Dusk Files/Assets/version A/Layers/mountains.png" id="5_q6r6c"]
+[ext_resource type="Script" uid="uid://bf711t17fjjsy" path="res://camera_2d.gd" id="6_d21ai"]
+[ext_resource type="Texture2D" uid="uid://oj6i17vfnwiq" path="res://scene/w+xlaF-removebg-preview.png" id="6_kdubu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_epypp"]
+size = Vector2(14610, 179.5)
+
+[sub_resource type="Gradient" id="Gradient_kdubu"]
+offsets = PackedFloat32Array(0, 0.575188, 1)
+colors = PackedColorArray(0.11764706, 0.78431374, 0.65882355, 0, 0.21978289, 0.6676589, 0.6747452, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_d21ai"]
+gradient = SubResource("Gradient_kdubu")
+width = 1
+
+[sub_resource type="Gradient" id="Gradient_rj586"]
+colors = PackedColorArray(0.99607843, 0.99607843, 0.99607843, 0, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_4d7sh"]
+gradient = SubResource("Gradient_rj586")
+
+[sub_resource type="Gradient" id="Gradient_q6r6c"]
+offsets = PackedFloat32Array(0, 0.5283019, 1)
+colors = PackedColorArray(1, 1, 1, 0, 0.27281114, 0.7565847, 0.54073757, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_kdubu"]
+gradient = SubResource("Gradient_q6r6c")
+
+[sub_resource type="Curve" id="Curve_q6r6c"]
+_limits = [-200.0, 200.0, 0.0, 1.0]
+_data = [Vector2(0, 124.18524), 0.0, 0.0, 0, 0, Vector2(0.22177419, -72.04117), 0.0, 0.0, 0, 0, Vector2(0.40725806, 128.64494), 0.0, 0.0, 0, 0, Vector2(0.6048387, -89.879944), 0.0, 0.0, 0, 0, Vector2(0.7298387, 110.80617), 0.0, 0.0, 0, 0, Vector2(0.9193548, -72.04117), 0.0, 0.0, 0, 0, Vector2(1, 137.56432), -249.74281, 0.0, 0, 0]
+point_count = 7
+
+[sub_resource type="CurveTexture" id="CurveTexture_hqns4"]
+curve = SubResource("Curve_q6r6c")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_q6r6c"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(200, 200, 1)
+gravity = Vector3(150, 50, 0)
+tangential_accel_min = -2.2351742e-06
+tangential_accel_max = 5.9999976
+tangential_accel_curve = SubResource("CurveTexture_hqns4")
+damping_max = 100.00001
+scale_min = 1.5
+scale_max = 3.0
+color_ramp = SubResource("GradientTexture1D_kdubu")
+color_initial_ramp = SubResource("GradientTexture1D_4d7sh")
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_d21ai"]
+particles_animation = true
+particles_anim_h_frames = 7
+particles_anim_v_frames = 4
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="Gradient_d21ai"]
+offsets = PackedFloat32Array(0, 0.21621622, 0.7657658, 0.9774775)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_rj586"]
+gradient = SubResource("Gradient_d21ai")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_kdubu"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(1000, 500, 1)
+spread = 27.194
+initial_velocity_min = 20.0
+initial_velocity_max = 80.0
+angular_velocity_min = -1.6093254e-05
+angular_velocity_max = 49.99998
+gravity = Vector3(0, 10, 0)
+scale_min = 0.0
+scale_max = 0.5
+color_ramp = SubResource("GradientTexture1D_rj586")
+anim_offset_max = 1.0
+
+[sub_resource type="Curve" id="Curve_rj586"]
+_data = [Vector2(0, 0.0077186823), 0.0, 4.3450146, 0, 0, Vector2(0.516129, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -4.1209264, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_4d7sh"]
+curve = SubResource("Curve_rj586")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ir8iy"]
+particle_flag_disable_z = true
+direction = Vector3(0, -1, 0)
+spread = 0.0
+initial_velocity_max = 100.0
+gravity = Vector3(0, 500, 0)
+scale_min = 0.19999999
+scale_max = 2.3999999
+alpha_curve = SubResource("CurveTexture_4d7sh")
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_kdubu"]
+blend_mode = 1
+
+[sub_resource type="Curve" id="Curve_d21ai"]
+_limits = [0.0, 266.2, 0.0, 1.0]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.49193552, 94.06036), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_rj586"]
+curve = SubResource("Curve_d21ai")
+
+[sub_resource type="Gradient" id="Gradient_4d7sh"]
+colors = PackedColorArray(1, 1, 1, 0.078431375, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ir8iy"]
+gradient = SubResource("Gradient_4d7sh")
+
+[sub_resource type="Curve" id="Curve_hqns4"]
+_limits = [0.0, 3.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_kdubu"]
+_limits = [0.0, 30.0, 0.0, 1.0]
+_data = [Vector2(0, 0), 0.0, 189.46039, 0, 0, Vector2(0.35887095, 30), 1.1000523e-05, 1.1000523e-05, 0, 0, Vector2(1, 30), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Curve" id="Curve_0h7mo"]
+_limits = [0.0, 3.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveXYZTexture" id="CurveXYZTexture_nr8wp"]
+curve_x = SubResource("Curve_hqns4")
+curve_y = SubResource("Curve_kdubu")
+curve_z = SubResource("Curve_0h7mo")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_d2bti"]
+particle_flag_disable_z = true
+emission_shape_offset = Vector3(100, -500, 0)
+emission_shape = 3
+emission_box_extents = Vector3(1000, 100, 1)
+gravity = Vector3(0, 3000, 0)
+scale_min = 0.19999999
+scale_max = 0.5
+scale_over_velocity_curve = SubResource("CurveXYZTexture_nr8wp")
+color_ramp = SubResource("GradientTexture1D_ir8iy")
+alpha_curve = SubResource("CurveTexture_rj586")
+collision_mode = 2
+sub_emitter_mode = 3
+sub_emitter_amount_at_collision = 1
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_kdubu"]
+polygon = PackedVector2Array(1057, -10, 1065, 169, -851, 165, -857, -12)
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_wtcfe")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(1080, 80.25)
+shape = SubResource("RectangleShape2D_epypp")
+
+[node name="paralax" type="Node2D" parent="."]
+
+[node name="Parallax2D2" type="Parallax2D" parent="paralax"]
+texture_filter = 1
+texture_repeat = 3
+scroll_scale = Vector2(0.2, 0.2)
+repeat_size = Vector2(1152, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="paralax/Parallax2D2"]
+texture_filter = 1
+position = Vector2(104, -79)
+scale = Vector2(9.875, 3.2783334)
+texture = ExtResource("3_0hol4")
+
+[node name="Parallax2D" type="Parallax2D" parent="paralax"]
+texture_filter = 1
+texture_repeat = 3
+scroll_scale = Vector2(0.4, 0.4)
+scroll_offset = Vector2(23, -190)
+repeat_size = Vector2(1152, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="paralax/Parallax2D"]
+texture_filter = 1
+position = Vector2(156, 252)
+scale = Vector2(7.825, 4.470833)
+texture = ExtResource("3_epypp")
+
+[node name="FarMountains" type="Sprite2D" parent="paralax"]
+position = Vector2(184, -692)
+texture = ExtResource("3_epypp")
+
+[node name="Parallax2D3" type="Parallax2D" parent="paralax"]
+texture_filter = 1
+scroll_scale = Vector2(0.2, 0.2)
+scroll_offset = Vector2(46, 86)
+repeat_size = Vector2(1152, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="paralax/Parallax2D3"]
+texture_filter = 1
+position = Vector2(458, 167)
+scale = Vector2(3, 1.715)
+texture = ExtResource("3_epypp")
+
+[node name="Mountains" type="Sprite2D" parent="paralax"]
+position = Vector2(89, 144)
+texture = ExtResource("5_q6r6c")
+
+[node name="Sprite2D" parent="." instance=ExtResource("2_0e48y")]
+position = Vector2(101, -70)
+
+[node name="Camera2D" type="Camera2D" parent="Sprite2D"]
+position = Vector2(0, -200)
+ignore_rotation = false
+zoom = Vector2(0.6, 0.6)
+position_smoothing_enabled = true
+script = ExtResource("6_d21ai")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Sprite2D"]
+position = Vector2(-376, -357)
+scale = Vector2(2, 2)
+amount = 25
+texture = SubResource("GradientTexture1D_d21ai")
+lifetime = 5.0
+preprocess = 1.0
+randomness = 1.0
+trail_enabled = true
+trail_lifetime = 0.6
+trail_sections = 10
+process_material = SubResource("ParticleProcessMaterial_q6r6c")
+
+[node name="GPUParticles2D2" type="GPUParticles2D" parent="Sprite2D"]
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_d21ai")
+position = Vector2(-101, -100)
+amount = 75
+texture = ExtResource("6_kdubu")
+visibility_rect = Rect2(-500, -200, 1000, 400)
+process_material = SubResource("ParticleProcessMaterial_kdubu")
+
+[node name="GPUParticles2D_splash" type="GPUParticles2D" parent="Sprite2D"]
+amount = 500
+lifetime = 0.3
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_ir8iy")
+
+[node name="GPUParticles2D_rain" type="GPUParticles2D" parent="Sprite2D"]
+material = SubResource("CanvasItemMaterial_kdubu")
+position = Vector2(-101, -100)
+amount = 1000
+sub_emitter = NodePath("../GPUParticles2D_splash")
+preprocess = 1.05
+speed_scale = 1.83
+collision_base_size = 90.0
+visibility_rect = Rect2(-250, -300, 700, 450)
+process_material = SubResource("ParticleProcessMaterial_d2bti")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="Sprite2D/GPUParticles2D_rain"]
+position = Vector2(2, 167)
+occluder = SubResource("OccluderPolygon2D_kdubu")
